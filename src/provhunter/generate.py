@@ -46,7 +46,8 @@ class _Day:
     def browse(self, shell):
         p = self.start(shell, "/usr/bin/firefox")
         for _ in self.n(2, 6):
-            self.event(p, "connect", f"93.{self.rng.randrange(255)}.{self.rng.randrange(255)}.7:443", "socket")
+            address = f"93.{self.rng.randrange(255)}.{self.rng.randrange(255)}.7:443"
+            self.event(p, "connect", address, "socket")
             self.event(p, "write", f"{self.home}/.cache/mozilla/{self.rng.randrange(10**6)}.bin")
         if self.rng.random() < 0.4:
             self.event(p, "write", f"{self.home}/Downloads/{self.rng.randrange(999)}.pdf")
