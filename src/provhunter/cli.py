@@ -38,6 +38,10 @@ def main(argv: list[str] | None = None) -> None:
             save([e for events, _ in days for e in events], args.out / f"{period}.jsonl")
         print(f"wrote train, calibrate, test and drift logs to {args.out}")
     else:
+        for path in (args.train, args.calibrate, args.log):
+            if not path.is_file():
+                raise SystemExit(f"no log file at {path}; `provhunter demo` writes sample logs")
+
         def graphs(events):
             keys = sorted({(e.host, int(e.time)) for e in events})
             return [build([e for e in events if (e.host, int(e.time)) == k]) for k in keys]

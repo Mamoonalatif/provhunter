@@ -1,6 +1,7 @@
 """Incident report that cites exact event ids. Every citation is checked against the log."""
 import json
 import re
+import sys
 import urllib.request
 from html import escape
 
@@ -43,7 +44,8 @@ def summarise(text: str, events: list[Event], model: str | None = None) -> str:
                                          {"Content-Type": "application/json"})
         with urllib.request.urlopen(request, timeout=180) as response:
             summary = json.load(response)["response"].strip()
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError) as error:
+        print(f"no model summary: Ollama did not answer ({error})", file=sys.stderr)
         return text
     if not summary or unknown_citations(summary, events):
         return text
