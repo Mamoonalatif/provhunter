@@ -7,6 +7,12 @@ alarm threshold and a report that cites exact events. **All results are on synth
 
 **Headline: the graph neural network does not beat simply counting rare events.**
 
+## Screenshot
+
+![HTML report listing suspicious events](docs/report.png)
+
+The HTML report from `provhunter detect` on synthetic logs from `provhunter demo`. Each line cites an event.
+
 ## Problem
 
 An intrusion is a chain of ordinary-looking actions. Detectors must find it without attack examples to learn
