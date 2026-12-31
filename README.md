@@ -1,5 +1,7 @@
 # ProvHunter
 
+![ProvHunter, with its mascot Khoji](docs/banner.svg)
+
 [![CI](https://github.com/Mamoonalatif/provhunter/actions/workflows/ci.yml/badge.svg)](https://github.com/Mamoonalatif/provhunter/actions/workflows/ci.yml)
 
 Intrusion detection on system provenance graphs (processes, files, network connections), with a calibrated
@@ -7,9 +9,9 @@ alarm threshold and a report that cites exact events. **All results are on synth
 
 **Headline: the graph neural network does not beat simply counting rare events.**
 
-## Screenshot
+## Screenshots
 
-![HTML report listing suspicious events](docs/report.png)
+![Incident report with an attack graph](docs/report.png)
 
 The HTML report from `provhunter detect` on synthetic logs from `provhunter demo`. Each line cites an event.
 
