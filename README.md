@@ -1,5 +1,7 @@
 # ProvHunter
 
+[![CI](https://github.com/Mamoonalatif/provhunter/actions/workflows/ci.yml/badge.svg)](https://github.com/Mamoonalatif/provhunter/actions/workflows/ci.yml)
+
 Intrusion detection on system provenance graphs (processes, files, network connections), with a calibrated
 alarm threshold and a report that cites exact events. **All results are on synthetic logs.**
 
